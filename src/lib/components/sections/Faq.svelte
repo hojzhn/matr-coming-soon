@@ -3,9 +3,10 @@
 	import Section from '$lib/components/ui/Section.svelte';
 	import Heading from '$lib/components/ui/Heading.svelte';
 	import Icon from '$lib/components/ui/Icon.svelte';
-	import { faqContent } from '$lib/content';
+	import { faqContent as defaultFaq } from '$lib/content';
 	import { cn } from '$lib/cn';
 
+	let { faqContent = defaultFaq } = $props();
 	let openIndex = $state<number | null>(0);
 
 	function toggle(i: number) {

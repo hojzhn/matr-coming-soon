@@ -1,9 +1,27 @@
 {
   "intro": {
-    "eyebrow": "For artists, by artists",
-    "heading": "Artists and technicians, working for your art.",
-    "body": "Matr was started by artists, and the studio still runs on that instinct. Every finish we offer was developed alongside artists, to make their work look its best. Choose how you want to work with us."
+    "eyebrow": "Oil Edition™ and Studio+",
+    "heading": "What should the surface feel like?",
+    "body": "Where should the paint rise? Which areas should stay smooth? With Studio+, you decide with our artists and technicians how the surface follows your image."
   },
+  "surfaces": [
+    {
+      "heading": "Oil Edition™",
+      "image": "/images/strengths/detail.webp",
+      "alt": "Detail of the surface of an Oil Edition print",
+      "body": "A single layer of oil paint lets the weave of the linen show through. Choose your dimensions and order directly from your finished file.",
+      "cta": "Price your print",
+      "href": "/oil-edition#order"
+    },
+    {
+      "heading": "Studio+",
+      "image": "/images/toolbox/combined.webp",
+      "alt": "Light catching the raised red lettering of a vintage sign print",
+      "body": "Build up layers of oil paint, give individual brushstrokes dimension or soften a passage with a pastel effect. We develop the finish with you.",
+      "cta": "Discuss a project",
+      "href": "/contact?type=studio&tier=studio-plus#contact"
+    }
+  ],
   "tiers": [
     {
       "id": "studio-plus",

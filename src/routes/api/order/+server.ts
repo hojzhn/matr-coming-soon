@@ -88,10 +88,10 @@ export const POST: RequestHandler = async ({ request, url }) => {
 		const artworkFileName = String(raw?.artworkFileName ?? '').trim();
 		const artworkPathClaim = String(raw?.artworkPath ?? '').trim();
 		if (!artworkFileName || !artworkPathClaim) {
-			return fail('Upload your artwork first.');
+			return fail('Upload your file first.');
 		}
 		if (!isValidArtworkPath(artworkPathClaim, artworkFileName)) {
-			return fail('Artwork upload could not be verified. Please try again.');
+			return fail('File upload could not be verified. Please try again.');
 		}
 
 		validated.push({
@@ -131,10 +131,10 @@ export const POST: RequestHandler = async ({ request, url }) => {
 
 	if (uploadedResult.status === 'rejected') {
 		console.error('Could not verify uploaded artwork:', uploadedResult.reason);
-		return fail('Could not verify uploaded artwork. Please try again.', 500);
+		return fail('Could not verify the uploaded file. Please try again.', 500);
 	}
 	if (!uploadedResult.value.every(Boolean)) {
-		return fail('Artwork upload did not complete. Please try again.');
+		return fail('File upload did not complete. Please try again.');
 	}
 
 	if (discountResult.status === 'rejected') {

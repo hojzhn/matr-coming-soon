@@ -9,7 +9,7 @@
 	import type { StudioTile } from '$lib/content/types';
 	import { cn } from '$lib/cn';
 
-	const { intro, together, pro } = studioContent;
+	const { intro, surfaces, together, pro } = studioContent;
 
 	let hovered = $state<string | null>(null);
 	let canHover = $state(false);
@@ -54,8 +54,18 @@
 
 <Section tone="surface">
 	<Heading level={6} tag="p" eyebrow uppercase>{intro.eyebrow}</Heading>
-	<Heading level={1} class="mt-4 max-w-4xl">{intro.heading}</Heading>
+	<Heading level={2} size="2xl" class="mt-4 max-w-4xl">{intro.heading}</Heading>
 	<Heading level={3} tag="p" weight="medium" balance={false} class="mt-6 max-w-3xl">{intro.body}</Heading>
+	<div class="mt-10 grid gap-12 md:grid-cols-2 md:gap-6">
+		{#each surfaces as surface (surface.href)}
+			<article class="flex flex-col items-start">
+				<LazyImage src={surface.image} alt={surface.alt} class="aspect-video w-full object-cover" />
+				<Heading level={3} size="xl" sizeMd="xl" weight="bold" class="mt-6">{surface.heading}</Heading>
+				<Heading level={4} tag="p" weight="medium" leading="snug" balance={false} class="mt-3 mb-6 max-w-xl">{surface.body}</Heading>
+				<ArrowLink href={surface.href} label={surface.cta} size="sm" sizeMd="md" class="mt-auto border-2 px-6 py-3" />
+			</article>
+		{/each}
+	</div>
 </Section>
 
 <Section id={together.id} tone="surface" class="border-t-2 border-ink">

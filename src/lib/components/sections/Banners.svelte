@@ -32,7 +32,7 @@
 				onmouseenter={() => select(i)}
 				onfocus={() => select(i)}
 				onclick={() => trackEvent('home_banner_click', { to: banner.href })}
-				class={cn('relative block aspect-3/4 overflow-hidden bg-fill md:aspect-square', i === 0 ? 'border-r-2 border-ink' : 'md:border-r-2 md:border-ink')}
+				class={cn('relative block overflow-hidden bg-fill before:block before:aspect-3/4 focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-brand md:before:aspect-square', i === 0 ? 'border-r-2 border-ink' : 'md:border-r-2 md:border-ink')}
 			>
 				<div
 					class={cn(
@@ -45,6 +45,12 @@
 					{:else}
 						<LazyImage src={banner.image} alt={banner.alt} class="absolute inset-0 h-full w-full object-cover" />
 					{/if}
+				</div>
+				<div class="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-linear-to-t from-shade/95 via-shade/65 to-transparent px-3 pt-20 pb-4 sm:px-5 sm:pb-5 lg:px-8 lg:pb-8">
+					<Heading level={2} tag="span" size="md" sizeMd="xl" weight="bold" tone="surface" class={cn('transition-opacity duration-300', !selected && 'opacity-65')}>
+						{banner.heading}
+					</Heading>
+					<Icon name="arrow-right" class={cn('h-5 w-5 shrink-0 -rotate-45 transition-colors duration-300 lg:h-8 lg:w-8', selected ? 'text-brand' : 'text-ink-faint')} />
 				</div>
 			</a>
 		{/each}

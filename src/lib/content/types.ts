@@ -1,4 +1,6 @@
 export interface AnnouncementContent {
+	link: string;
+	photoLink: string;
 	text: string;
 }
 
@@ -12,6 +14,7 @@ export interface FaqContent {
 }
 
 export interface NavItem {
+	shortLabel?: string;
 	label: string;
 	href: string;
 }
@@ -31,13 +34,15 @@ export interface BrandLogo {
 	src: string;
 }
 export interface HeroVariant {
+	secondary?: { label: string; href: string };
 	headline: string;
-	background?: { image: string; imagePhone?: string; video?: string; videoPhone?: string };
+	background?: { image: string; imagePhone?: string; video?: string; videoPhone?: string; cropBorder?: boolean };
 	images?: string[];
 	description: string;
 	cta: { label: string; href: string };
 }
 export interface HeroContent {
+	photo: HeroVariant;
 	home: HeroVariant;
 	oilEdition: HeroVariant;
 	studio: HeroVariant;
@@ -295,6 +300,7 @@ export interface StudioBlock {
 	items: StudioTile[];
 }
 export interface StudioContent {
+	surfaces: { heading: string; image: string; alt: string; body: string; cta: string; href: string }[];
 	intro: { eyebrow: string; heading: string; body: string };
 	tiers: StudioTier[];
 	together: StudioBlock;

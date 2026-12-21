@@ -194,7 +194,7 @@
 						loading="eager"
 						decoding="async"
 						fetchpriority="high"
-						class="absolute inset-0 h-full w-full origin-center object-cover animate-[ken-burns_24s_ease-in-out_infinite_alternate] motion-reduce:animate-none"
+						class={cn('absolute inset-0 h-full w-full origin-center object-cover animate-[ken-burns_24s_ease-in-out_infinite_alternate] motion-reduce:animate-none', hero.background.cropBorder && 'scale-125')}
 					/>
 				</picture>
 			{/if}
@@ -203,7 +203,7 @@
 			<div class="absolute inset-x-0 top-0 h-48 bg-linear-to-b from-shade/60 to-transparent"></div>
 		</div>
 	{/if}
-	<div class="relative  w-full flex-1 min-h-0">
+	<div class={cn('relative w-full flex-1', !stage && 'flex flex-col justify-end pt-32 md:pt-24')}>
 		<div
 			class={cn(
 				'absolute inset-0 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]',
@@ -228,12 +228,17 @@
 		{#if stage}
 			{@render stage()}
 		{:else}
-			<div class="absolute inset-x-0 bottom-0 px-container md:px-28">
-				<Heading level={1} size="hero" leading="none" tracking="tighter" tone="surface" class="max-w-5xl">
+			<div class="@container relative px-container md:px-28">
+				<Heading level={1} size={logos ? 'statement' : 'hero'} leading={logos ? 'tight' : 'none'} tracking="tighter" tone="surface">
 					{#each headlineLines as text, i (i)}
 						<span class="block w-fit" style={line(i + 1)}>{text}</span>
 					{/each}
 				</Heading>
+				{#if hero.description}
+					<div class="mt-6" style={line(contentStart + 2)}>
+						<Heading level={4} tag="p" size="md" sizeMd="lg" weight="medium" leading="snug" tone="surface" class="max-w-3xl">{hero.description}</Heading>
+					</div>
+				{/if}
 			</div>
 		{/if}
 	</div>
@@ -245,15 +250,13 @@
 
 	<div class="mt-10 mb-12 shrink-0 px-container md:mt-14 md:px-28">
 		<div class="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
-			<div
-				role="presentation"
-				onmouseenter={showPeek}
-				onmouseleave={hidePeek}
-				onfocusin={showPeek}
-				onfocusout={hidePeek}
-			>
+			<div class="flex flex-wrap items-center gap-x-8 gap-y-4">
 			<a
 				href={hero.cta.href}
+				onmouseenter={showPeek}
+				onmouseleave={hidePeek}
+				onfocus={showPeek}
+				onblur={hidePeek}
 				onclick={onCtaClick}
 				style={line(contentStart)}
 				class="group inline-flex items-center gap-3 rounded-full bg-brand px-8 py-4 text-ink shadow-xl transition-colors duration-300 hover:bg-brand-accent md:px-10 md:py-5"
@@ -267,6 +270,13 @@
 					)}
 				/>
 			</a>
+			{#if hero.secondary}
+				{@const link = hero.secondary}
+				<a href={link.href} class="inline-flex items-center gap-2 py-2 hover:opacity-80" onclick={() => trackEvent('hero_cta_click', { to: link.href })}>
+					<Heading tag="span" size="md" tone="surface" underline>{link.label}</Heading>
+					<Icon name="arrow-right" class="h-5 w-5 text-surface" />
+				</a>
+			{/if}
 			</div>
 			<div style={line(contentStart + 1)} class="flex w-full items-center justify-between gap-3 md:w-auto md:justify-start">
 				<a
@@ -278,7 +288,7 @@
 					<span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface text-ink shadow-xl transition-colors duration-300 active:bg-brand">
 						<Icon name="arrow-right" class="h-5 w-5 rotate-180" />
 					</span>
-					<Heading level={6} tag="span" tone="surface" weight="semibold" balance={false} class="truncate">{prevPage.label}</Heading>
+					<Heading level={6} tag="span" tone="surface" weight="semibold" balance={false} class="truncate">{prevPage.shortLabel ?? prevPage.label}</Heading>
 				</a>
 				<Heading level={6} tag="span" tone="muted" tracking="wide" uppercase class="shrink-0">{counter}</Heading>
 				<a
@@ -287,7 +297,7 @@
 					onclick={() => trackEvent('hero_pager_click', { direction: 'next', to: nextPage.href })}
 					class="flex min-w-0 items-center justify-end gap-2 md:hidden"
 				>
-					<Heading level={6} tag="span" tone="surface" weight="semibold" balance={false} class="truncate">{nextPage.label}</Heading>
+					<Heading level={6} tag="span" tone="surface" weight="semibold" balance={false} class="truncate">{nextPage.shortLabel ?? nextPage.label}</Heading>
 					<span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface text-ink shadow-xl transition-colors duration-300 active:bg-brand">
 						<Icon name="arrow-right" class="h-5 w-5" />
 					</span>
@@ -297,7 +307,7 @@
 
 		{#if logos}
 			<div
-				style={line(contentStart + 2)}
+				style={line(contentStart + 3)}
 				class="mt-10 grid grid-cols-4 items-center justify-items-center gap-x-6 gap-y-5 md:mt-14 md:flex md:justify-between md:gap-x-6"
 			>
 				{#each brandsContent.items as brand (brand.src)}
@@ -312,11 +322,6 @@
 			</div>
 		{/if}
 
-		{#if !stage && hero.description}
-			<div class="mt-12" style={line(contentStart + 2)}>
-				<Heading level={4} tag="p" size="md" sizeMd="lg" weight="medium" leading="snug" tone="surface" class="max-w-3xl">{hero.description}</Heading>
-			</div>
-		{/if}
 	</div>
 </Section>
 </div>

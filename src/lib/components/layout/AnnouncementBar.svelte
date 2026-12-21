@@ -1,11 +1,14 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { page } from '$app/state';
 	import Heading from '$lib/components/ui/Heading.svelte';
 	import Icon from '$lib/components/ui/Icon.svelte';
 	import Container from '$lib/components/ui/Container.svelte';
 	import { announcementContent } from '$lib/content';
 	import { announcementState } from './announcement-state.svelte';
 	import { cn } from '$lib/cn';
+
+	const photo = $derived(page.url.pathname === '/photo-oil-editions');
 
 	onMount(() => {
 		if (announcementState.dismissed) return;
@@ -50,7 +53,8 @@
 				align="center"
 				class="announcement-text truncate px-6"
 			>
-				{@html announcementContent.text}
+				{announcementContent.text}
+				<a class="underline" href={photo ? '/photo-oil-editions#order' : '/oil-edition#order'}>{photo ? announcementContent.photoLink : announcementContent.link}</a>
 			</Heading>
 			<button
 				type="button"
