@@ -1,58 +1,29 @@
 {
-  "postsLabel": "From the gallery floor",
+  "postsLabel": "On Instagram @matr.labs",
   "posts": [
     {
-      "platform": "instagram",
-      "href": "https://www.instagram.com/p/DKhdf90sXWX/"
+      "title": "What if a machine could oil paint?",
+      "href": "https://www.instagram.com/p/Ddsa6jgOvnt/"
     },
     {
-      "platform": "instagram",
-      "href": "https://www.instagram.com/p/C3gf_jyxE0E/"
+      "title": "Tatsuro Kiuchi’s Oil Edition",
+      "href": "https://www.instagram.com/reel/DhGJAQGsNKb/"
     },
     {
-      "platform": "instagram",
-      "href": "https://www.instagram.com/p/Cqls_wGLSgr/?img_index=1"
-    },
-
-    {
-      "platform": "instagram",
-      "href": "https://www.instagram.com/p/DRabKtsEv9S/"
+      "title": "Layer by layer with @seethroughstudio",
+      "href": "https://www.instagram.com/reel/DgYLlpSTMYF/"
     },
     {
-      "platform": "instagram",
-      "href": "https://www.instagram.com/p/DUADLA4Dext/"
+      "title": "In the studio with Travis LeRoy Southworth",
+      "href": "https://www.instagram.com/reel/DgIudecpHFa/"
     },
     {
-      "platform": "twitter",
-      "href": "https://x.com/kev_esh/status/1942610251166974436"
+      "title": "Revisiting Titian after 25 years",
+      "href": "https://www.instagram.com/reel/Df0DlHMh3z3/"
     },
     {
-      "platform": "twitter",
-      "href": "https://x.com/ClownVamp/status/1915405957367996822"
-    },
-    {
-      "platform": "twitter",
-      "href": "https://x.com/palekirill/status/1931784596204454201"
-    },
-    {
-      "platform": "twitter",
-      "href": "https://x.com/artBoffin/status/1887875314195304617"
-    },
-    {
-      "platform": "twitter",
-      "href": "https://x.com/JonaiGallery/status/1852164921758486663"
-    },
-    {
-      "platform": "twitter",
-      "href": "https://x.com/henrydaubrez/status/1838268026975850757"
-    },
-    {
-      "platform": "twitter",
-      "href": "https://x.com/justinaversano/status/1834003402231063035"
-    },
-    {
-      "platform": "twitter",
-      "href": "https://x.com/CoffeeGuyMatt/status/1798482688950559131"
+      "title": "Why print with oil paint?",
+      "href": "https://www.instagram.com/reel/Dfn1Ivgtm5w/"
     }
   ],
   "artistsLabel": "Digital, generative and painterly artists we've worked with",

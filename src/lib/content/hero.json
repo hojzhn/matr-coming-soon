@@ -1,17 +1,21 @@
 {
   "home": {
-    "secondary": { "label": "For photographers", "href": "/photo-oil-editions" },
-    "headline": "We print your artwork\nusing REAL OIL PAINT.",
+    "secondary": {
+      "description": "Want a custom surface or finish? Work with our team on a premium Studio+ project.",
+      "label": "Explore Studio+",
+      "href": "/studio"
+    },
+    "headline": "Reinventing print\ntechnology for artists.",
     "background": {
       "image": "/images/hero/home-hero-desktop.webp",
       "imagePhone": "/images/hero/home-hero-phone.webp",
       "video": "/videos/home/hero-desktop.mp4",
       "videoPhone": "/videos/home/hero-phone.mp4"
     },
-    "description": "Send us your digital image or photograph. We’ll print it on Belgian linen.",
+    "description": "Send us your image, we'll print it on Belgian linen using REAL OIL PAINT",
     "cta": {
       "label": "Order your Oil Edition™",
-      "href": "/oil-edition"
+      "href": "/oil-edition#order"
     }
   },
   "oilEdition": {
@@ -29,7 +33,7 @@
       "/images/hero/carousel_9.webp",
       "/images/hero/carousel_10.webp"
     ],
-    "description": "We print your digital image in a single, smooth layer of real oil paint on Belgian linen. Choose a size, see your price and upload your file.",
+    "description": "We print your digital image using real oil paint on Belgian linen. Choose a size, see your price and upload your file.",
     "cta": {
       "label": "Let’s get started",
       "href": "#order"
@@ -38,16 +42,16 @@
   "photo": {
     "headline": "Photo Oil\nEditions",
     "background": { "image": "/images/hero/carousel_10.webp", "cropBorder": true },
-    "description": "Print your photograph in real oil paint. From a film scan or a digital file, we print a single layer of oil on Belgian linen.",
+    "description": "From a film scan or a digital file, we'll print your photo using real oil paint on Belgian linen.",
     "cta": { "label": "Explore printing in oil", "href": "#process" }
   },
   "studio": {
     "headline": "The\nStudio.",
     "background": { "image": "/images/hero/studio.webp" },
-    "description": "An Oil Edition gives you a smooth, flat print. With Studio+, you work with us to shape the surface itself, from delicate raised lines to thick impasto.",
+    "description": "Studio+ is a premium collaboration with our team. Together we shape your print’s surface, from delicate raised lines to thick impasto. We can test substrates, formulate inks and mediums, and explore experimental tools. We’ll recommend options and agree on pricing with you.",
     "cta": {
       "label": "Discuss a Studio+ project",
-      "href": "/contact?type=studio&tier=studio-plus#contact"
+      "href": "/contact?type=studio#contact"
     }
   },
   "contact": {

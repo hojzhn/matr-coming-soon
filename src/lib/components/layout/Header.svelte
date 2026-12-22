@@ -56,10 +56,8 @@
 	}
 
 	function updateOverDark() {
-		overDark = [...document.querySelectorAll('#top, #handcrafted')].some((el) => {
-			const r = el.getBoundingClientRect();
-			return r.top < 64 && r.bottom > 64;
-		});
+		const hero = document.getElementById('top')?.getBoundingClientRect();
+		overDark = !!hero && hero.top < 64 && hero.bottom > 64;
 	}
 
 	$effect(() => {

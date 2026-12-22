@@ -6,6 +6,7 @@
 	import { heroPages, heroPageIndex } from '$lib/hero/pages';
 	import LazyImage from '$lib/components/ui/LazyImage.svelte';
 	import { brandsContent } from '$lib/content';
+	import { consentState } from '$lib/consent/consent-state.svelte';
 	import { trackEvent } from '$lib/analytics/track';
 	import { cn } from '$lib/cn';
 	import { smoothScrollIfSamePage } from '$lib/scroll';
@@ -71,6 +72,7 @@
 
 	const peekImage =$derived(peek?.background?.image ?? peek?.images?.[0]);
 	const ctaInPage = $derived(hero.cta.href.startsWith('#'));
+	const studio = $derived(page.route.id === '/studio');
 	let ctaHovered = $state(false);
 	let peekLoaded = $state(false);
 	const peeking = $derived(ctaHovered && !ctaInPage && !!peek);
@@ -155,7 +157,12 @@
 	tone="ink"
 	fullHeight
 	contained={false}
-	class="relative isolate justify-between overflow-hidden bg-transparent"
+	class={cn(
+		'relative isolate justify-between overflow-hidden bg-transparent',
+		hero.secondary && 'min-h-svh pt-0',
+		hero.secondary && (consentState.dismissed ? 'pb-6 md:pb-10' : 'pb-32 md:pb-24'),
+		studio && 'max-md:pt-0'
+	)}
 >
 	{#if hero.background}
 		<div aria-hidden="true" class="absolute inset-0 -z-10 overflow-hidden">
@@ -199,7 +206,7 @@
 				</picture>
 			{/if}
 			<div class="absolute inset-0 bg-linear-to-t from-shade/85 via-shade/25 to-transparent"></div>
-			<div class="absolute inset-0 bg-linear-to-r from-shade/55 via-shade/10 to-transparent"></div>
+			<div class={cn('absolute inset-0 bg-linear-to-r to-transparent', hero.secondary || studio ? 'from-shade/75 via-shade/30' : 'from-shade/55 via-shade/10')}></div>
 			<div class="absolute inset-x-0 top-0 h-48 bg-linear-to-b from-shade/60 to-transparent"></div>
 		</div>
 	{/if}
@@ -235,8 +242,8 @@
 					{/each}
 				</Heading>
 				{#if hero.description}
-					<div class="mt-6" style={line(contentStart + 2)}>
-						<Heading level={4} tag="p" size="md" sizeMd="lg" weight="medium" leading="snug" tone="surface" class="max-w-3xl">{hero.description}</Heading>
+					<div class={hero.secondary ? 'mt-3 max-w-3xl border-t border-surface pt-3 md:mt-5 md:pt-5' : 'mt-6'} style={line(contentStart + 2)}>
+						<Heading level={4} tag="p" size={studio || hero.secondary ? 'base' : 'md'} sizeMd="lg" weight="medium" leading="snug" tone="surface" class="max-w-3xl">{hero.description}</Heading>
 					</div>
 				{/if}
 			</div>
@@ -248,9 +255,9 @@
 		{@render pagerLink(nextPage, 'next')}
 	</div>
 
-	<div class="mt-10 mb-12 shrink-0 px-container md:mt-14 md:px-28">
-		<div class="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
-			<div class="flex flex-wrap items-center gap-x-8 gap-y-4">
+	<div class={cn('shrink-0 px-container md:px-28', hero.secondary ? 'mt-3 md:mt-5' : 'mt-10 mb-12 md:mt-14')}>
+		<div class="relative flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
+			<div class={cn('flex flex-col items-start', hero.secondary && 'w-full max-w-3xl')}>
 			<a
 				href={hero.cta.href}
 				onmouseenter={showPeek}
@@ -272,13 +279,16 @@
 			</a>
 			{#if hero.secondary}
 				{@const link = hero.secondary}
-				<a href={link.href} class="inline-flex items-center gap-2 py-2 hover:opacity-80" onclick={() => trackEvent('hero_cta_click', { to: link.href })}>
-					<Heading tag="span" size="md" tone="surface" underline>{link.label}</Heading>
-					<Icon name="arrow-right" class="h-5 w-5 text-surface" />
-				</a>
+				<div class="mt-3 w-full border-t border-surface pt-3 md:mt-5 md:pt-5" style={line(contentStart + 4)}>
+					<Heading level={4} tag="p" size="base" sizeMd="md" weight="medium" leading="snug" tone="surface">{link.description}</Heading>
+					<a href={link.href} class="group mt-3 inline-flex items-center gap-3 rounded-full border-2 border-surface px-6 py-3 text-surface transition-colors hover:bg-surface hover:text-ink" onclick={() => trackEvent('hero_cta_click', { to: link.href })}>
+						<Heading tag="span" size="base" sizeMd="md" weight="semibold">{link.label}</Heading>
+						<Icon name="arrow-right" class="h-5 w-5 transition-transform group-hover:translate-x-1" />
+					</a>
+				</div>
 			{/if}
 			</div>
-			<div style={line(contentStart + 1)} class="flex w-full items-center justify-between gap-3 md:w-auto md:justify-start">
+			<div style={line(contentStart + 1)} class={cn('flex w-full items-center justify-between gap-3 md:w-auto md:justify-start', hero.secondary && 'md:absolute md:top-6 md:right-0')}>
 				<a
 					href={prevPage.href}
 					aria-label={`Previous: ${prevPage.label}`}
@@ -308,7 +318,7 @@
 		{#if logos}
 			<div
 				style={line(contentStart + 3)}
-				class="mt-10 grid grid-cols-4 items-center justify-items-center gap-x-6 gap-y-5 md:mt-14 md:flex md:justify-between md:gap-x-6"
+				class="mt-6 grid grid-cols-4 items-center justify-items-center gap-x-6 gap-y-4 md:mt-10 md:flex md:justify-between md:gap-x-6"
 			>
 				{#each brandsContent.items as brand (brand.src)}
 					<div class="flex h-4 min-w-0 items-center justify-center md:h-5">
