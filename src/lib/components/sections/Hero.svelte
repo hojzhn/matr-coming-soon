@@ -238,7 +238,10 @@
 			<div class="@container relative px-container md:px-28">
 				<Heading level={1} size={logos ? 'statement' : 'hero'} leading={logos ? 'tight' : 'none'} tracking="tighter" tone="surface">
 					{#each headlineLines as text, i (i)}
-						<span class="block w-fit" style={line(i + 1)}>{text}</span>
+						<span
+							class={cn('block w-fit', page.route.id === '/' && i === 1 && 'text-[1.3em] leading-none tracking-tighter')}
+							style={line(i + 1)}
+						>{text}</span>
 					{/each}
 				</Heading>
 				{#if hero.description}
