@@ -55,6 +55,6 @@ export const POST: RequestHandler = async ({ request }) => {
 		return json({ ok: true, uploads });
 	} catch (err) {
 		console.error('createArtworkUploadUrl failed:', err);
-		return fail('Could not prepare artwork upload. Please try again.', 500);
+		return fail('Could not prepare file upload. Please try again.', 500);
 	}
 };

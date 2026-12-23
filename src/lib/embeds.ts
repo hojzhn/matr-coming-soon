@@ -1,7 +1,6 @@
 declare global {
 	interface Window {
 		instgrm?: { Embeds: { process: () => void } };
-		twttr?: { widgets: { load: () => void } };
 	}
 }
 
@@ -26,17 +25,3 @@ export function loadInstagramEmbeds(): void {
 	instagramScript ??= loadScript('https://www.instagram.com/embed.js');
 	instagramScript.then(() => window.instgrm?.Embeds.process());
 }
-
-let twitterScript: Promise<void> | null = null;
-
-export function loadTwitterEmbeds(): void {
-	if (typeof window === 'undefined') return;
-	if (window.twttr) {
-		window.twttr.widgets.load();
-		return;
-	}
-	twitterScript ??= loadScript('https://platform.twitter.com/widgets.js');
-	twitterScript.then(() => window.twttr?.widgets.load());
-}
-
-export {};

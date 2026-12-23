@@ -3,18 +3,20 @@
 	import Heading from '$lib/components/ui/Heading.svelte';
 	import Icon from '$lib/components/ui/Icon.svelte';
 	import DitherBackdrop from '$lib/components/ui/DitherBackdrop.svelte';
-	import { contactContent } from '$lib/content';
+	import { page } from '$app/state';
+	import { contactContent, heroContent } from '$lib/content';
 	import { trackEvent } from '$lib/analytics/track';
 	import { cn } from '$lib/cn';
 
 	const { banner } = contactContent;
+	const cta = $derived(page.route.id === '/studio' ? heroContent.studio.cta : { href: banner.href, label: banner.cta });
 
 	let hovered = $state(false);
 </script>
 
 <Section tone="surface" contained={false} class="py-0">
 	<a
-		href={banner.href}
+		href={cta.href}
 		onclick={() => trackEvent('contact_banner_click')}
 		onmouseenter={() => (hovered = true)}
 		onmouseleave={() => (hovered = false)}
@@ -34,7 +36,7 @@
 			<div class="relative overflow-hidden border-t-2 border-ink md:col-span-5 md:border-t-0">
 				<DitherBackdrop active={hovered} />
 				<div class="relative flex h-full items-center justify-between gap-4 px-container py-4 md:px-8">
-					<Heading level={4} tag="span" size="md" sizeMd="lg" tone={hovered ? 'surface' : 'ink'} class="transition-colors duration-300">{banner.cta}</Heading>
+					<Heading level={4} tag="span" size="md" sizeMd="lg" tone={hovered ? 'surface' : 'ink'} class="transition-colors duration-300">{cta.label}</Heading>
 					<Icon
 						name="arrow-right"
 						class={cn(

@@ -56,10 +56,8 @@
 	}
 
 	function updateOverDark() {
-		overDark = [...document.querySelectorAll('#top, #handcrafted')].some((el) => {
-			const r = el.getBoundingClientRect();
-			return r.top < 64 && r.bottom > 64;
-		});
+		const hero = document.getElementById('top')?.getBoundingClientRect();
+		overDark = !!hero && hero.top < 64 && hero.bottom > 64;
 	}
 
 	$effect(() => {
@@ -121,7 +119,7 @@
 				>
 			</a>
 
-			<nav class="absolute left-1/2 hidden -translate-x-1/2 items-center gap-8 md:flex">
+			<nav class="absolute left-1/2 hidden -translate-x-1/2 items-center gap-4 md:flex lg:gap-8">
 				{#each navContent.items as item, i (item.href)}
 					<a
 						bind:this={linkEls[i]}
@@ -129,7 +127,7 @@
 						aria-current={i === activeIndex ? 'page' : undefined}
 						onclick={(e) => smoothScrollIfSamePage(e, item.href)}
 						class={cn(
-							'text-sm font-medium transition-colors duration-300 hover:opacity-70',
+							'whitespace-nowrap text-sm font-medium transition-colors duration-300 hover:opacity-70',
 							inkClass
 						)}
 					>
@@ -178,14 +176,14 @@
 				>
 					<Heading
 						tag="span"
-						size="sm"
+						size="xs"
 						weight={item.href === page.url.pathname ? 'bold' : 'medium'}
 						tone={mobileTone}
 						underline={item.href === page.url.pathname}
 						balance={false}
 						class="whitespace-nowrap transition-colors duration-300"
 					>
-						{item.label}
+						{item.shortLabel ?? item.label}
 					</Heading>
 				</a>
 			{/each}

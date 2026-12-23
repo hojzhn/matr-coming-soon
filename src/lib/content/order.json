@@ -59,7 +59,7 @@
     "errorProjectNameRequired": "Give this print a name first.",
     "errorFileRequired": "Upload your artwork first.",
     "errorStretchedUnavailable": "Stretched prints are currently unavailable. Email studio@matr.art if you need one.",
-    "errorUploadFailed": "Couldn't upload your artwork. Please try again."
+    "errorUploadFailed": "Couldn't upload your file. Please try again."
   },
   "cart": {
     "heading": "Your cart",
@@ -81,7 +81,7 @@
     "checkoutUploadingLabel": "Finishing upload… {percent}%",
     "errorEmpty": "Add at least one print before checking out.",
     "errorGeneric": "Something broke on our end. Try again?",
-    "artworkRestoreFailedToast": "Some artwork couldn't be restored and was removed from your cart.",
+    "artworkRestoreFailedToast": "Some files couldn't be restored and were removed from your cart.",
     "awaitingPaymentLabel": "Payment window opened in a new tab.",
     "promoOptOutLabel": "Not used for promotion",
     "paymentConfirmedToast": "Payment confirmed. Thanks for your order!"

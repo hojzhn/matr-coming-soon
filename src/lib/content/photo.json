@@ -1,0 +1,47 @@
+{
+  "title": "Photo Oil Editions | Matr Labs",
+  "description": "Print a photograph in real oil paint on Belgian linen. Upload a digital photo or film scan, choose your size and see your price.",
+  "form": {
+    "projectNameLabel": "Photograph title",
+    "projectNamePlaceholder": "e.g. Low tide, Montauk",
+    "uploadLabel": "Upload your photograph",
+    "uploadDpiNote": "Use a digital photo or film scan with at least 150 pixels per inch at your chosen print size.",
+    "promoOptOutLabel": "Don’t use my photograph for promotion",
+    "errorProjectNameRequired": "Give your photograph a title first.",
+    "errorFileRequired": "Upload your photograph first.",
+    "untitledLabel": "Untitled photograph"
+  },
+  "story": {
+    "heading": "The print is a creative choice.",
+    "intro": "Think of the same negative printed in the deep blues of a cyanotype and the warm grays of a platinum or palladium print. The image stays the same. The print changes how you see it.",
+    "body": "From silver halide in the darkroom to digital giclée, from photo silkscreen to Risograph, every process brings its own character to a photograph. What would yours look like in oil?",
+    "finish": "We print your file in a smooth layer of real oil paint. Look closely and you can see the weave of the Belgian linen. Move past the print and the light catches the sheen of the oil.",
+    "image": "/images/hero/carousel_5.webp",
+    "alt": "A pale seascape printed on linen, with a small boat leaving a wake"
+  },
+  "faq": {
+    "heading": "Printing your\nphotograph",
+    "items": [
+      {
+        "question": "Can I print a photograph shot on film?",
+        "answer": "Yes. Have your negative, slide or print scanned and upload the digital file. We accept JPG, PNG and PDF files up to 50 MB. Export RAW or TIFF files to one of those formats first."
+      },
+      {
+        "question": "What size should I choose?",
+        "answer": "Match the proportions of your photograph and allow at least 150 pixels per inch at the final size. For example, a 3600 × 2400 pixel file gives you a 24 × 16 inch print at 150 ppi. The longest side can be up to 48 inches."
+      },
+      {
+        "question": "Will the print look like my photograph on screen?",
+        "answer": "We print the image you supply. A screen emits light, while oil paint on linen reflects it. The sheen and weave become part of the photograph, and colors may differ slightly from your display."
+      },
+      {
+        "question": "How will my photograph arrive?",
+        "answer": "Your print ships rolled in a tube with an additional 3-inch border around the image for stretching or framing. Shipping, taxes and any customs fees are calculated at checkout."
+      },
+      {
+        "question": "How can I keep my photograph out of promotional materials?",
+        "answer": "Select “Don’t use my photograph for promotion” in the order form before adding the print to your cart. We do not use customer photographs to train AI or machine-learning models."
+      }
+    ]
+  }
+}

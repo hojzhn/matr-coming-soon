@@ -3,10 +3,9 @@
 	import Heading from '$lib/components/ui/Heading.svelte';
 	import ArrowLink from '$lib/components/ui/ArrowLink.svelte';
 	import Field from '$lib/components/ui/Field.svelte';
-	import { slide } from 'svelte/transition';
 	import { page } from '$app/state';
 	import { replaceState } from '$app/navigation';
-	import { contactContent, siteContent, studioContent } from '$lib/content';
+	import { contactContent, siteContent } from '$lib/content';
 	import { trackEvent } from '$lib/analytics/track';
 	import { cn } from '$lib/cn';
 
@@ -15,46 +14,28 @@
 	type Mode = 'general' | 'studio';
 	const modes: Mode[] = ['general', 'studio'];
 	const { studio } = contactContent;
-	const tiers = studioContent.tiers;
 
-	const params = page.url.searchParams;
-	const requested = params.get('type');
+	const requested = page.url.searchParams.get('type');
 	let mode = $state<Mode>(requested === 'studio' || requested === 'commission' ? 'studio' : 'general');
-	let tier = $state(tiers.find((t) => t.id === params.get('tier'))?.id ?? tiers[0].id);
 	let name = $state('');
 	let email = $state('');
 	let message = $state('');
 	let company = $state('');
 
-	function syncUrl() {
-		const url = new URL(page.url);
-		if (mode === 'studio') {
-			url.searchParams.set('type', 'studio');
-			url.searchParams.set('tier', tier);
-		} else {
-			url.searchParams.delete('type');
-			url.searchParams.delete('tier');
-		}
-		replaceState(url, page.state);
-	}
-
 	function setMode(next: Mode) {
 		if (next === mode) return;
 		mode = next;
-		syncUrl();
-	}
-
-	function setTier(next: string) {
-		if (next === tier) return;
-		tier = next;
-		syncUrl();
+		const url = new URL(page.url);
+		url.searchParams.delete('tier');
+		if (next === 'studio') url.searchParams.set('type', 'studio');
+		else url.searchParams.delete('type');
+		replaceState(url, page.state);
 	}
 
 	function composeMessage() {
-		if (mode === 'general') return message;
-		const tierName = tiers.find((t) => t.id === tier)?.name ?? tier;
-		return [`${studio.messageTitle}: ${tierName}`, '', message.trim()].join('\n');
+		return mode === 'studio' ? [studio.messageTitle, '', message.trim()].join('\n') : message;
 	}
+
 	let loading = $state(false);
 	let error = $state('');
 	let success = $state(false);
@@ -78,7 +59,7 @@
 			const data = await res.json();
 			if (data.ok) {
 				success = true;
-				trackEvent(mode === 'studio' ? 'studio_form_submitted' : 'contact_form_submitted', mode === 'studio' ? { tier } : undefined);
+				trackEvent(mode === 'studio' ? 'studio_form_submitted' : 'contact_form_submitted', mode === 'studio' ? { tier: 'studio-plus' } : undefined);
 			} else {
 				error = data.error || contactContent.form.errorGeneric;
 			}
@@ -89,20 +70,6 @@
 		}
 	}
 </script>
-
-{#snippet chip(label: string, selected: boolean, onclick: () => void)}
-	<button
-		type="button"
-		{onclick}
-		aria-pressed={selected}
-		class={cn(
-			'border-2 px-3 py-2 text-left transition-colors',
-			selected ? 'border-ink' : 'border-line hover:border-ink-muted'
-		)}
-	>
-		<Heading level={5} tag="span" weight="medium">{label}</Heading>
-	</button>
-{/snippet}
 
 <Section id="contact" tone="surface">
 	<div class="grid gap-10 md:grid-cols-2 md:gap-16">
@@ -166,18 +133,9 @@
 				/>
 
 				{#if mode === 'studio'}
-					<div transition:slide={{ duration: 300 }}>
-						<Field label={studio.tierLabel}>
-							<div class="mt-3 flex flex-wrap gap-2">
-								{#each tiers as option (option.id)}
-									{@render chip(option.name, tier === option.id, () => setTier(option.id))}
-								{/each}
-							</div>
-						</Field>
-						<Heading level={5} tag="p" weight="medium" tone="muted" balance={false} class="-mt-2 mb-6">
-							{studio.tierNotes[tier as keyof typeof studio.tierNotes]}
-						</Heading>
-					</div>
+					<Heading level={5} tag="p" weight="medium" tone="muted" balance={false} class="mb-6">
+						{studio.note}
+					</Heading>
 				{/if}
 
 				<Field label={contactContent.form.messageLabel} required>

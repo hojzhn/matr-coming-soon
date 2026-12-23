@@ -18,11 +18,14 @@
 	import { heroDirection } from '$lib/hero/pages';
 	import { consentState } from '$lib/consent/consent-state.svelte';
 	import { siteContent } from '$lib/content';
+	import photo from '$lib/content/photo.json';
 	import type { LayoutProps } from './$types';
 
-	const pageTitle = 'Matr Labs';
-	const pageDescription = 'Your art in real oil paint. Order an Oil Edition, or make something bigger with our studio.';
-	const shareImage = `${siteContent.url}/images/og-share.webp`;
+	const photoPage = $derived(page.route.id === '/photo-oil-editions');
+	const pageTitle = $derived(photoPage ? photo.title : 'Matr Labs');
+	const pageDescription = $derived(photoPage ? photo.description : 'Your art in real oil paint. Order an Oil Edition, or make something bigger with our studio.');
+	const canonical = $derived(photoPage ? `${siteContent.url}/photo-oil-editions` : siteContent.url);
+	const shareImage = $derived(siteContent.url + (photoPage ? photo.story.image : '/images/og-share.webp'));
 
 	let { data, children }: LayoutProps = $props();
 
@@ -102,16 +105,18 @@
 <svelte:head>
 	<title>{pageTitle}</title>
 	<meta name="description" content={pageDescription} />
-	<link rel="canonical" href={siteContent.url} />
+	<link rel="canonical" href={canonical} />
 
 	<meta property="og:type" content="website" />
 	<meta property="og:site_name" content={siteContent.name} />
-	<meta property="og:url" content={siteContent.url} />
+	<meta property="og:url" content={canonical} />
 	<meta property="og:title" content={pageTitle} />
 	<meta property="og:description" content={pageDescription} />
 	<meta property="og:image" content={shareImage} />
-	<meta property="og:image:width" content="1200" />
-	<meta property="og:image:height" content="630" />
+	{#if !photoPage}
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+	{/if}
 
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content={pageTitle} />

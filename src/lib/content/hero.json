@@ -1,16 +1,21 @@
 {
   "home": {
-    "headline": "Your image.\nReimagined in oil.",
+    "secondary": {
+      "description": "Want a custom surface or finish? Work with our team on a premium Studio+ project.",
+      "label": "Explore Studio+",
+      "href": "/studio"
+    },
+    "headline": "Fine Art Printing\nReinvented",
     "background": {
       "image": "/images/hero/home-hero-desktop.webp",
       "imagePhone": "/images/hero/home-hero-phone.webp",
       "video": "/videos/home/hero-desktop.mp4",
       "videoPhone": "/videos/home/hero-phone.mp4"
     },
-    "description": "",
+    "description": "Send us your image, we'll print it on Belgian linen using REAL OIL PAINT",
     "cta": {
       "label": "Order your Oil Edition™",
-      "href": "/oil-edition"
+      "href": "/oil-edition#order"
     }
   },
   "oilEdition": {
@@ -28,19 +33,25 @@
       "/images/hero/carousel_9.webp",
       "/images/hero/carousel_10.webp"
     ],
-    "description": "Your image in real oil‑based color on Belgian linen.\nA process refined over 12 years with world-famous artists.\nNow open to every artist, at the price of a standard giclée print.",
+    "description": "We print your digital image using real oil paint on Belgian linen. Choose a size, see your price and upload your file.",
     "cta": {
-      "label": "Are you ready?",
+      "label": "Let’s get started",
       "href": "#order"
     }
+  },
+  "photo": {
+    "headline": "Photo Oil\nEditions",
+    "background": { "image": "/images/hero/carousel_10.webp", "cropBorder": true },
+    "description": "From a film scan or a digital file, we'll print your photo using real oil paint on Belgian linen.",
+    "cta": { "label": "Explore printing in oil", "href": "#process" }
   },
   "studio": {
     "headline": "The\nStudio.",
     "background": { "image": "/images/hero/studio.webp" },
-    "description": "Your work, taken further.\nSurfaces, textures and finishes you won't find anywhere else.",
+    "description": "Studio+ is a premium collaboration with our team. Together we shape your print’s surface, from delicate raised lines to thick impasto. We can test substrates, formulate inks and mediums, and explore experimental tools. We’ll recommend options and agree on pricing with you.",
     "cta": {
-      "label": "Ask about the Studio",
-      "href": "/contact?type=studio&tier=studio-plus#contact"
+      "label": "Discuss a Studio+ project",
+      "href": "/contact?type=studio#contact"
     }
   },
   "contact": {

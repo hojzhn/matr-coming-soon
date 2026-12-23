@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
 	export type HeadingTag = `h${HeadingLevel}` | 'p' | 'span' | 'div';
-	export type HeadingSize = 'xs' | 'sm' | 'base' | 'md' | 'lg' | 'xl' | '2xl' | 'hero' | 'display';
+	export type HeadingSize = 'xs' | 'sm' | 'base' | 'md' | 'lg' | 'xl' | '2xl' | 'hero' | 'statement' | 'display';
 	export type HeadingWeight = 'normal' | 'medium' | 'semibold' | 'bold';
 	export type HeadingLeading = 'none' | 'tighter' | 'tight' | 'snug' | 'normal' | 'relaxed';
 	export type HeadingTracking = 'tighter' | 'tight' | 'normal' | 'wide' | 'widest';
@@ -86,6 +86,7 @@
 		xl: 'text-xl',
 		'2xl': 'text-2xl',
 		hero: 'text-hero',
+		statement: 'text-statement',
 		display: 'text-display'
 	};
 
@@ -98,6 +99,7 @@
 		xl: 'md:text-xl',
 		'2xl': 'md:text-2xl',
 		hero: 'md:text-hero',
+		statement: 'md:text-statement',
 		display: 'md:text-display'
 	};
 

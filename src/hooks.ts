@@ -1,7 +1,7 @@
 import type { Reroute } from '@sveltejs/kit';
 import { artistHost } from '$lib/studio-plus-host';
 
-const siteRoutes = new Set(['api', 'artists', 'contact', 'oil-edition', 'studio', 'studio-plus']);
+const siteRoutes = new Set(['api', 'artists', 'contact', 'oil-edition', 'photo-oil-editions', 'studio', 'studio-plus']);
 
 export const reroute: Reroute = ({ url }) => {
 	const username = artistHost(url.hostname);

@@ -15,8 +15,6 @@ import contact from './contact.json';
 import footer from './footer.json';
 import legal from './legal.json';
 import cookieConsent from './cookieConsent.json';
-import studio from './studio.json';
-import banners from './banners.json';
 import artists from './artists.json';
 import type {
 	AnnouncementContent,
@@ -36,8 +34,6 @@ import type {
 	FooterContent,
 	LegalContent,
 	CookieConsentContent,
-	StudioContent,
-	BannersContent,
 	ArtistsContent
 } from './types';
 
@@ -58,6 +54,4 @@ export const contactContent = contact satisfies ContactContent;
 export const footerContent = footer satisfies FooterContent;
 export const legalContent = legal satisfies LegalContent;
 export const cookieConsentContent = cookieConsent satisfies CookieConsentContent;
-export const studioContent = studio satisfies StudioContent;
-export const bannersContent: BannersContent = banners;
 export const artistsContent = artists satisfies ArtistsContent;

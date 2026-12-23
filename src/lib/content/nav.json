@@ -2,6 +2,7 @@
 	"items": [
 		{ "label": "Home", "href": "/" },
 		{ "label": "Oil Edition™", "href": "/oil-edition" },
+		{ "label": "Photo Oil Editions", "shortLabel": "Photo", "href": "/photo-oil-editions" },
 		{ "label": "Studio", "href": "/studio" },
 		{ "label": "Contact", "href": "/contact" }
 	]

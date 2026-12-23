@@ -21,19 +21,15 @@
     "errorGeneric": "Something went wrong. Please try again.",
     "errorInvalidEmail": "That email doesn't look right!"
   },
-  "modesLabel": "Type of enquiry",
+  "modesLabel": "Type of inquiry",
   "modes": {
     "general": "General inquiry",
-    "studio": "Studio enquiry"
+    "studio": "Studio inquiry"
   },
   "studio": {
-    "tierLabel": "How would you like to work with us?",
-    "tierNotes": {
-      "studio-plus": "Tell us about your work and the techniques you're curious about, and we'll get back to you.",
-      "studio-pro": "For larger collaborations and production at scale. Tell us about your work, and we'll be glad to talk through the details."
-    },
-    "messagePlaceholder": "Tell us about your work.",
-    "messageTitle": "STUDIO ENQUIRY"
+    "note": "Tell us what you’d like to achieve with Studio+. We’ll recommend options for your work and discuss pricing with you.",
+    "messagePlaceholder": "What do you have in mind for your print?",
+    "messageTitle": "STUDIO ENQUIRY: Studio+"
   },
   "banner": {
     "heading": "Have something in mind?",

@@ -6,7 +6,8 @@
 	import ArrowLink from '$lib/components/ui/ArrowLink.svelte';
 	import Heading from '$lib/components/ui/Heading.svelte';
 	import Icon, { type IconName } from '$lib/components/ui/Icon.svelte';
-	import { orderContent, siteContent } from '$lib/content';
+	import { orderContent as standardOrder, siteContent } from '$lib/content';
+	import photoContent from '$lib/content/photo.json';
 	import {
 		addOnOptions,
 		STRETCH_SERVICE_OPTION_ID,
@@ -24,7 +25,8 @@
 	import { trackEvent } from '$lib/analytics/track';
 	import { cn } from '$lib/cn';
 
-	let { formToken }: { formToken: string } = $props();
+	let { formToken, photo = false }: { formToken: string; photo?: boolean } = $props();
+	const orderContent = $derived(photo ? { ...standardOrder, form: { ...standardOrder.form, ...photoContent.form } } : standardOrder);
 
 	const MAX_FILE_BYTES = MAX_ARTWORK_FILE_BYTES;
 	const ACCEPTED_TYPES = ACCEPTED_ARTWORK_TYPES;
@@ -153,24 +155,24 @@
 
 	const stretchUnavailable = UNAVAILABLE_OPTION_IDS.includes(STRETCH_SERVICE_OPTION_ID);
 
-	const [stretchNoteBefore, stretchNoteAfter] = orderContent.form.printTypeStretchedUnavailableNote.split('{email}');
+	const [stretchNoteBefore, stretchNoteAfter] = standardOrder.form.printTypeStretchedUnavailableNote.split('{email}');
 
 	const visibleAddOnOptions = addOnOptions.filter((opt) => opt.id !== STRETCH_SERVICE_OPTION_ID);
 
 	const printTypes = [
 		{
 			stretched: false,
-			label: orderContent.form.printTypeRolledLabel,
+			label: standardOrder.form.printTypeRolledLabel,
 			icon: 'texture' as IconName,
-			description: orderContent.form.printTypeRolledDescription,
-			shippingNote: orderContent.form.printTypeRolledShippingNote
+			description: standardOrder.form.printTypeRolledDescription,
+			shippingNote: standardOrder.form.printTypeRolledShippingNote
 		},
 		{
 			stretched: true,
-			label: orderContent.form.printTypeStretchedLabel,
+			label: standardOrder.form.printTypeStretchedLabel,
 			icon: stretchOption.icon,
 			description: stretchOption.description ?? '',
-			shippingNote: orderContent.form.printTypeStretchedShippingNote
+			shippingNote: standardOrder.form.printTypeStretchedShippingNote
 		}
 	];
 
@@ -338,7 +340,7 @@
 		{onsubmit}
 	>
 		<div>
-			<Heading level={5} tag="p" tone="muted" class="mb-4">Artwork *</Heading>
+			<Heading level={5} tag="p" tone="muted" class="mb-4">{photo ? 'Photograph' : 'Artwork'} *</Heading>
 			<div class="relative aspect-square w-full overflow-hidden bg-fill-soft/60">
 				<button
 					type="button"

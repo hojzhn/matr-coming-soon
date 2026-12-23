@@ -1,4 +1,6 @@
 export interface AnnouncementContent {
+	link: string;
+	photoLink: string;
 	text: string;
 }
 
@@ -12,6 +14,7 @@ export interface FaqContent {
 }
 
 export interface NavItem {
+	shortLabel?: string;
 	label: string;
 	href: string;
 }
@@ -31,13 +34,15 @@ export interface BrandLogo {
 	src: string;
 }
 export interface HeroVariant {
+	secondary?: { description: string; label: string; href: string };
 	headline: string;
-	background?: { image: string; imagePhone?: string; video?: string; videoPhone?: string };
+	background?: { image: string; imagePhone?: string; video?: string; videoPhone?: string; cropBorder?: boolean };
 	images?: string[];
 	description: string;
 	cta: { label: string; href: string };
 }
 export interface HeroContent {
+	photo: HeroVariant;
 	home: HeroVariant;
 	oilEdition: HeroVariant;
 	studio: HeroVariant;
@@ -159,9 +164,7 @@ export interface StrengthsContent {
 	items: Strength[];
 }
 export interface HandcraftedContent {
-	heading: string;
 	body: string;
-	video: { desktop: string; phone: string; posterDesktop: string; posterPhone: string; alt: string };
 }
 
 export interface ArtistClient {
@@ -177,7 +180,7 @@ export interface ArtistsContent {
 }
 
 export interface SocialPost {
-	platform: string;
+	title: string;
 	href: string;
 }
 export interface TestimonialsContent {
@@ -229,8 +232,7 @@ export interface ContactContent {
 	modesLabel: string;
 	modes: { general: string; studio: string };
 	studio: {
-		tierLabel: string;
-		tierNotes: { "studio-plus": string; "studio-pro": string };
+		note: string;
 		messagePlaceholder: string;
 		messageTitle: string;
 	};
@@ -275,52 +277,6 @@ export interface CookieConsentContent {
 		policyLinkLabel: string;
 	};
 	footerLinkLabel: string;
-}
-export interface StudioTier {
-	id: string;
-	name: string;
-}
-export interface StudioTile {
-	caption: string;
-	image: string;
-	video?: string;
-	alt: string;
-}
-export interface StudioBlock {
-	id: string;
-	heading: string;
-	lead: string;
-	cta: string;
-	tier: string;
-	items: StudioTile[];
-}
-export interface StudioContent {
-	intro: { eyebrow: string; heading: string; body: string };
-	tiers: StudioTier[];
-	together: StudioBlock;
-	pro: {
-		id: string;
-		eyebrow: string;
-		heading: string;
-		body: string;
-		cta: string;
-		tier: string;
-		image: string;
-		video?: string;
-		alt: string;
-	};
-}
-export interface Banner {
-	heading: string;
-	body: string;
-	href: string;
-	image: string;
-	video?: string;
-	alt: string;
-}
-export interface BannersContent {
-	ctaPrefix: string;
-	items: Banner[];
 }
 
 export interface StudioPlusWork {
